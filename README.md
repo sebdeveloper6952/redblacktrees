@@ -1,24 +1,5 @@
 # Red-Black Tree in Java, extending `BinarySearchTree<E>`
 
-## What we inherit vs. override
-
-**Inherited unchanged**
-- `isEmpty()`, `size()`, `clear()`, `count` bookkeeping
-- `contains(E)`, `get(E)`
-- `locate(root, value)` — reused as the descent for insertion
-- The `OrderedStructure<E>` interface
-- The `root` field (typed `BinaryTree<E>`; we cast at the few points it matters)
-
-**Overridden**
-- `add(E)` — must create an `RBNode<E>`, then call `insertFixup`
-- `remove(E)` — RBT deletion needs color tracking and a fix-up pass; `removeTop` can't be reused because it doesn't expose which physical node was detached or what replaced it
-
-**New**
-- `RBNode<E> extends BinaryTree<E>` — adds `Color`
-- `insertFixup`, `deleteFixup`, `transplant`, wrapped rotations
-
----
-
 ## `add(E)`
 
 Insertion descends with the inherited `locate()`, then calls `insertFixup`. The overridden `newNode` factory means the node that lands in the tree is already an `RBNode`.
