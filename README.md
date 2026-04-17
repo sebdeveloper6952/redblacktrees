@@ -1,7 +1,5 @@
 # Red-Black Tree in Java, extending `BinarySearchTree<E>`
 
-Since you already have a working `BinarySearchTree<E>` with predecessor-based deletion, the RBT becomes a subclass that overrides two methods and adds the fix-up machinery. This cuts roughly 30–40 lines versus building from scratch — mostly the `contains` / `get` / `size` / `clear` boilerplate and the insertion traversal.
-
 ## What we inherit vs. override
 
 **Inherited unchanged**
